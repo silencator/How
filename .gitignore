@@ -1,0 +1,12 @@
+node_modules/
+out/
+stills/
+previews/
+preview/
+logs/
+cuts/
+tst/
+audio/sfx/
+audio/*.wav
+*.mp4
+!reference/duo/out/
