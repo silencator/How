@@ -10,8 +10,7 @@ These are the owner's standing rules, carried over from their story channel (`si
 **Look at `style/look.jpg` before building anything**: twelve frames from finished videos. New videos must look like they belong next to them.
 
 ## Status (update this as things get decided)
-- [ ] **The host is not designed yet.** First job in this repo: a new, smart main character who explains everything. Draw 3 clearly different options as stills in a 3D set, send them, and let the owner pick. Then save the design in `host/` (same structure as `reference/duo/`: one draw file, an install script, face/pose/clothes sheets) and write the look into this file.
-  - Five options are drawn and waiting for the owner's pick: 1 Leo, 2 Ada, 3 Dr. Watt, 4 Prof. Pivot, 5 Nova (`host/options/five-hosts.jpg`, `five-hosts-in-video.jpg`). Code: `hosts.js` (`drawHost`), `poses.js`, `scene.js` (workshop set). Render: `npm install`, then `node shot.mjs "index.html?view=line&n=16" out.png o` (or `view=close`).
+- [x] **The host is Dr. Watt** (picked by the owner from five options; the other four stay in `host/options/`). See "The host" below.
 - [ ] No video made here yet. The owner already has the first script and voice.
 
 ## This channel's stories
@@ -37,7 +36,9 @@ The source of every video from the story channel, for looking up how something w
 
 ## Look (approved style)
 - 2D cartoon characters (round white heads, stick limbs, flat outfits) living inside a beautiful 3D set, built in three.js and rendered frame by frame (`film.js`, `characters.js`, `render.mjs` in each project).
-- **The host** (once chosen, see Status) is the main character of every video: head, hair, skin and signature item never change; only clothes and role do. Until then, don't put `him` and `her` from the story channel in these videos unless the owner asks.
+- **The host, Dr. Watt,** is the main character of every video. Never change: the light-bulb shaped bald head, the orange filament curl on top, the round blue glasses, the grey screw collar as a neck, the orange side tufts. Only clothes and role change. **His head lights up when he explains the answer** (`lit: 1`): save it for the one or two real "that's how" moments. Don't put `him` and `her` from the story channel in these videos unless the owner asks.
+  - `python3 host/install.py <project>` puts him in a project copied from `lake-cabin` (before `npm install` or after; safe to run twice), then `bash tools/build.sh`. Outfits (cast ids): `watt` (lab coat, default), `wattKnit`, `wattBuild` (hard hat, vest), `wattSuit`, `wattField`, `wattRain`, `wattSpace`, `wattPj`.
+  - Pose: `expr`, `arms`, `prop`, `lit`, `tilt`, `talk`, `gaze`, `walk`, `hand: 'L'`. Explaining arms: `idea`, `point`, `pointL`, `present`, `presentL`, `show`, `pointer`, `think`, `board` (own drawing with `boardDraw`), `push`. Props: `pointer`, `wrench`, `hammer`, `chalk`, `magnifier`, `bulb`, `gear`, `roll`. All of it on the sheets in `host/out/` (`faces`, `poses`, `wear`, `in_3d`).
 - Everyone else (workers, customers, crowd) is a random simple character with a round white head, new for each video.
 - The characters must feel like they live in the 3D world: real light and shadows on them, contact shadows under them, practical lights in the set.
 - Non-stop motion like the owner's reference: the camera never sits still, a new shot about every 2 s, something always happening on screen.
@@ -70,7 +71,7 @@ The source of every video from the story channel, for looking up how something w
 - Don't spend Higgsfield credits without quoting the price first.
 
 ## When the owner gives a script and voice files: do this without asking
-1. Copy `reference/lake-cabin/` as the starting point for the new project folder (`<slug>/`, at the top of this repo): `lib.js`, `render.mjs`, `index.html`, `characters.js`, `parts/` (head, set, shots, post; `tools/build.sh` joins them into `film.js`), `tools/`. Replace its script, voice, words, sets and shots, and search the tools for its old numbers and name (`TOTAL`, chunk length, `KEEP`, end time in `edges.sh`/`shots_sheet.sh`, `lake-cabin`). Run `npm install` there (`three`, `puppeteer-core`, `@fontsource/montserrat`). Chromium is at `/opt/pw-browsers/chromium-*/chrome-linux64/chrome`.
+1. Copy `reference/lake-cabin/` as the starting point for the new project folder (`<slug>/`, at the top of this repo): `lib.js`, `render.mjs`, `index.html`, `characters.js`, `parts/` (head, set, shots, post; `tools/build.sh` joins them into `film.js`), `tools/`. Put the host in with `python3 host/install.py <slug>`. Replace its script, voice, words, sets and shots, and search the tools for its old numbers and name (`TOTAL`, chunk length, `KEEP`, end time in `edges.sh`/`shots_sheet.sh`, `lake-cabin`). Run `npm install` there (`three`, `puppeteer-core`, `@fontsource/montserrat`). Chromium is at `/opt/pw-browsers/chromium-*/chrome-linux64/chrome`.
 2. Join the voice files into `audio/voice.wav` in script order and get word timings with `tools/words.py` (faster-whisper; check that no words were skipped).
 3. Sound files are not in git (`audio/sfx/` is ignored): download new ones for each video. Design the cast in `characters.js` and build the 3D set for the story in `film.js`.
 4. Write the shot list in `film.js` timed to the words (a new shot about every 2 s), with transitions designed into the camera moves as described above. Render draft stills, review them, and send the owner 3-4 preview images early.

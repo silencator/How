@@ -10,3 +10,4 @@ audio/sfx/
 audio/*.wav
 *.mp4
 !reference/duo/out/
+!host/out/
