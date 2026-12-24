@@ -1,0 +1,3 @@
+<body style="margin:0;background:#4f7f86"><canvas id=s width=4000 height=1300></canvas><script type=module>
+import {drawHost,HOSTS} from './hosts.js'; import {LINE} from './poses.js';
+const c=document.getElementById('s').getContext('2d'); Object.keys(HOSTS).forEach((id,i)=>{const v=Object.assign(document.createElement('canvas'),{width:1800,height:2400}); drawHost(v.getContext('2d'),id,LINE[id]); c.drawImage(v,i*780,30,900,1200)}); window.__ready=true</script>

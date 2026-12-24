@@ -11,6 +11,7 @@ These are the owner's standing rules, carried over from their story channel (`si
 
 ## Status (update this as things get decided)
 - [ ] **The host is not designed yet.** First job in this repo: a new, smart main character who explains everything. Draw 3 clearly different options as stills in a 3D set, send them, and let the owner pick. Then save the design in `host/` (same structure as `reference/duo/`: one draw file, an install script, face/pose/clothes sheets) and write the look into this file.
+  - Five options are drawn and waiting for the owner's pick: 1 Leo, 2 Ada, 3 Dr. Watt, 4 Prof. Pivot, 5 Nova (`host/options/five-hosts.jpg`, `five-hosts-in-video.jpg`). Code: `hosts.js` (`drawHost`), `poses.js`, `scene.js` (workshop set). Render: `npm install`, then `node shot.mjs "index.html?view=line&n=16" out.png o` (or `view=close`).
 - [ ] No video made here yet. The owner already has the first script and voice.
 
 ## This channel's stories
