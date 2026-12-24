@@ -11,7 +11,7 @@ These are the owner's standing rules, carried over from their story channel (`si
 
 ## Status (update this as things get decided)
 - [x] **The host is Dr. Watt** (picked by the owner from five options; the other four stay in `host/options/`). See "The host" below.
-- [ ] No video made here yet. The owner already has the first script and voice.
+- [x] **First video made: `lighthouse/`** (How do you move a lighthouse? 77.5 s, 55 shots, sent to the owner 24 Dec 2026, their verdict not in yet). It already has Dr. Watt, an outdoor 3D world with 3D clouds, and `tools/heads.mjs` (lists faces cut by the frame or under a caption). Look there for how the host was used in a full video; its `SCRIPT.md` has the notes.
 
 ## This channel's stories
 - The host explains and is on screen in most shots, reacting, pointing and testing things, not standing still next to a diagram. Side characters try the stupid way first.
